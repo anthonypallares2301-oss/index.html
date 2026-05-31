@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ENTRENADOR DE RETENTIVA</title>
+    <style>
+      #instrucciones {
+    background-color: #EBF5FB;
+    border-left: 4px solid #2980B9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#pantalla1, #pantalla2, #pantalla3 {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+}
+
+h1 {
+    color: #2C3E50;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #555;
+    margin-bottom: 10px;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #BDC3C7;
+    border-radius: 8px;
+    font-size: 14px;
+    resize: none;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #2980B9;
+}
+
+button {
+    background-color: #2980B9;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: #1A5276;
+}
+
+#timer {
+    font-size: 60px;
+    color: #2980B9;
+    margin: 20px 0;
+}
+
+#resultado {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #2C3E50;
+    font-weight: bold;
+    line-height: 1.6;
+}
+     </style>
+</head>
+<body>
+<div id="pantalla1">
+    <h1>ENTRENADOR DE RETENTIVA</h1>
+    <div id="instrucciones">
+    <p>📖 Paso 1: Pega cualquier texto abajo</p>
+    <p>⏱️ Paso 2: Lee durante 20 segundos</p>
+    <p>✍️ Paso 3: Escribe lo que recuerdas</p>
+    <p>📊 Paso 4: Descubre tu porcentaje</p>
+</div>
+    <p>Pega tu texto aqui:</p>
+    <textarea id = "texto-input" rows="10" cols="50"></textarea>
+    <br>
+    <button onclick="irapanatalla2()">EMPEZAR</button>
+   
+
+</div>
+
+<div id="pantalla2" style="display: none" >
+    <p id = "texto-mostrar" ></p>
+    <h2 id = "timer">20</h2>
+</div>
+
+<div id="pantalla3" style="display:none">
+    <p> ESCRIBE LO QUE RECUERDAS:</p>
+    <textarea id = "texto-recordado" rows="10" cols = "50"></textarea>
+    <br>
+    <button onclick="evaluar()">EVALUAR</button>
+    <button onclick="reiniciar()">INTENTAR DE NUEVO</button>
+    <p id = "resultado"></p>
+</div>
+<script>
+    function irapanatalla2(){
+        var contenido = document.getElementById("texto-input").value;
+        document.getElementById("texto-mostrar").innerText=contenido;
+        document.getElementById("pantalla1").style.display="none";
+        document.getElementById("pantalla2").style.display="block";
+        cuentaRegresiva(20);
+    }
+    function cuentaRegresiva(segundos) {
+  var tiempo = segundos;
+  var intervalo = setInterval(function() {
+    document.getElementById("timer").innerText = tiempo;
+    tiempo--;
+    if (tiempo < 0) {
+      clearInterval(intervalo);
+      document.getElementById("pantalla2").style.display = "none";
+      document.getElementById("pantalla3").style.display = "block";
+    }
+  }, 1000);
+}
+  
+    function evaluar() {
+    var original = document.getElementById("texto-input").value.toLowerCase().split(" ");
+    var recordado = document.getElementById("texto-recordado").value.toLowerCase().split(" ");
+    var setOriginal = new Set(original);
+    var setRecordado = new Set(recordado);
+    var coincidencias = 0;
+    setOriginal.forEach(function(palabra) {
+        if (setRecordado.has(palabra)) coincidencias++;
+    });
+    var porcentaje = (coincidencias / setOriginal.size) * 100;
+    var resultado, consejo;
+    if (porcentaje >= 81) {
+        resultado = "Excelente retentiva!";
+        consejo = "Sigue asi, tu memoria es excelente.";
+    } else if (porcentaje >= 61) {
+        resultado = "Buena retentiva!";
+        consejo = "Intenta leer en voz alta antes de memorizar.";
+    } else if (porcentaje >= 31) {
+        resultado = "Retentiva media.";
+        consejo = "Divide el texto en partes y memoriza de a poco.";
+    } else {
+        resultado = "Retentiva baja.";
+        consejo = "Subraya las ideas principales al leer.";
+    }
+    document.getElementById("resultado").innerText =
+        porcentaje.toFixed(1) + "% - " + resultado + ". " + consejo;
+}
+    function reiniciar() {
+    document.getElementById("texto-input").value = "";
+    document.getElementById("texto-recordado").value = "";
+    document.getElementById("resultado").innerText = "";
+    document.getElementById("pantalla3").style.display = "none";
+    document.getElementById("pantalla1").style.display = "block";
+}
+
+</script>
+</body>
+</html>
